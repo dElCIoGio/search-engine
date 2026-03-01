@@ -1,0 +1,24 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<body>
+<div class="flex-1 flex-col flex items-center justify-center" layout:fragment="content">
+    <div class="w-full max-w-2xl px-4 space-y-6">
+        <h2 class="text-2xl font-bold text-center">Search Documents</h2>
+
+        <form hx-post="/search" hx-target="#results" hx-swap="innerHTML" class="flex gap-2">
+            <input type="text" name="query" placeholder="Search..."
+                   class="flex-1 px-4 py-2 border border-zinc-300 rounded-xl text-sm focus:outline-none focus:ring-2 focus:ring-black" />
+            <div th:replace="components :: primaryButton('Search', '/search', 'post', '#results')"></div>
+        </form>
+
+        <div class="text-center">
+            <div th:replace="components :: primaryButton('New Document', '/documents/new', 'link', null)"></div>
+        </div>
+
+        <div id="results"></div>
+    </div>
+</div>
+</body>
+</html>

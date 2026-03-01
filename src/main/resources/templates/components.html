@@ -1,0 +1,112 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<body>
+
+
+<!-- Primary Button Component -->
+<!-- action: 'link' = <a>, 'get' = <button> hx-get, 'post' = <button> hx-post -->
+<!-- target: htmx target selector, defaults to '#main' -->
+<th:block th:fragment="primaryButton(text, url, action, target)">
+    <a th:if="${action == 'link'}"
+       th:href="${url}"
+       class="inline-block text-sm px-4 py-2 bg-black text-white rounded-xl font-semibold hover:bg-zinc-900 transition duration-150 no-underline"
+       th:text="${text}">
+    </a>
+    <button th:if="${action != 'link'}"
+            class="text-sm px-4 py-2 bg-black text-white rounded-xl font-semibold hover:bg-zinc-900 transition duration-150"
+            th:text="${text}"
+            th:hx-get="${action == 'get' ? url : null}"
+            th:hx-post="${action == 'post' ? url : null}"
+            th:hx-target="${target ?: '#main'}"
+            hx-swap="innerHTML">
+    </button>
+</th:block>
+
+<!-- Secondary Button Component -->
+<th:block th:fragment="secondaryButton(text, url, action, target)">
+    <a th:if="${action == 'link'}"
+       th:href="${url}"
+       class="inline-block text-sm px-4 py-2 bg-zinc-100 text-black rounded-xl font-semibold hover:bg-zinc-100/70 transition duration-150 no-underline"
+       th:text="${text}">
+    </a>
+    <button th:if="${action != 'link'}"
+            class="text-sm px-4 py-2 bg-zinc-100 text-black rounded-xl font-semibold hover:bg-zinc-100/70 transition duration-150"
+            th:text="${text}"
+            th:hx-get="${action == 'get' ? url : null}"
+            th:hx-post="${action == 'post' ? url : null}"
+            th:hx-target="${target ?: '#content'}"
+            hx-swap="innerHTML">
+    </button>
+</th:block>
+
+<!-- Outline Button Component -->
+<th:block th:fragment="outlineButton(text, url, action, target)">
+    <a th:if="${action == 'link'}"
+       th:href="${url}"
+       class="inline-block text-sm px-4 py-2 bg-white text-black border border-zinc-200 rounded-xl font-semibold hover:bg-zinc-100 transition duration-150 no-underline"
+       th:text="${text}">
+    </a>
+    <button th:if="${action != 'link'}"
+            class="text-sm px-4 py-2 bg-white text-black border border-zinc-200 rounded-xl font-semibold hover:bg-zinc-100 transition duration-150"
+            th:text="${text}"
+            th:hx-get="${action == 'get' ? url : null}"
+            th:hx-post="${action == 'post' ? url : null}"
+            th:hx-target="${target ?: '#content'}"
+            hx-swap="innerHTML">
+    </button>
+</th:block>
+
+<!-- Ghost Button Component -->
+<th:block th:fragment="ghostButton(text, url, action, target)">
+    <a th:if="${action == 'link'}"
+       th:href="${url}"
+       class="inline-block text-sm px-4 py-2 bg-white text-black rounded-xl font-semibold hover:bg-zinc-100 transition duration-150 no-underline"
+       th:text="${text}">
+    </a>
+    <button th:if="${action != 'link'}"
+            class="text-sm px-4 py-2 bg-white text-black rounded-xl font-semibold hover:bg-zinc-100 transition duration-150"
+            th:text="${text}"
+            th:hx-get="${action == 'get' ? url : null}"
+            th:hx-post="${action == 'post' ? url : null}"
+            th:hx-target="${target ?: '#content'}"
+            hx-swap="innerHTML">
+    </button>
+</th:block>
+
+<!-- Destructive Button Component -->
+<th:block th:fragment="destructiveButton(text, url, action, target)">
+    <a th:if="${action == 'link'}"
+       th:href="${url}"
+       class="inline-block text-sm px-4 py-2 bg-red-100 text-red-700 rounded-xl font-semibold hover:bg-red-200 transition duration-150 no-underline"
+       th:text="${text}">
+    </a>
+    <button th:if="${action != 'link'}"
+            class="text-sm px-4 py-2 bg-red-100 text-red-700 rounded-xl font-semibold hover:bg-red-200 transition duration-150"
+            th:text="${text}"
+            th:hx-get="${action == 'get' ? url : null}"
+            th:hx-post="${action == 'post' ? url : null}"
+            th:hx-target="${target ?: '#content'}"
+            hx-swap="innerHTML">
+    </button>
+</th:block>
+
+<!-- Link Button Component -->
+<th:block th:fragment="linkButton(text, url, action, target)">
+    <a th:if="${action == 'link'}"
+       th:href="${url}"
+       class="inline-block text-sm px-0 py-2 text-black hover:underline"
+       th:text="${text}">
+    </a>
+    <button th:if="${action != 'link'}"
+            class="text-sm px-0 py-2 text-black hover:underline"
+            th:text="${text}"
+            th:hx-get="${action == 'get' ? url : null}"
+            th:hx-post="${action == 'post' ? url : null}"
+            th:hx-target="${target ?: '#content'}"
+            hx-swap="innerHTML">
+    </button>
+</th:block>
+
+
+</body>
+</html>

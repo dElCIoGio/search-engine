@@ -1,0 +1,43 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout">
+<head>
+    <meta charset="utf-8">
+    <title th:text="${title} ?: 'SearchEngine'">SearchEngine</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <script src="https://unpkg.com/htmx.org@2.0.4"></script>
+</head>
+<body>
+<div class="min-h-screen flex-col flex">
+    <header class="px-6 py-4 border-b flex justify-between items-center">
+        <a href="/" class="flex items-center gap-2 no-underline hover:opacity-80 transition duration-150">
+            <span class="text-lg font-bold tracking-tight text-black">Search</span>
+            <span class="text-lg font-light tracking-tight text-zinc-400">Engine</span>
+        </a>
+
+        <nav class="flex text-zinc-800 space-x-4 text-sm">
+            <div th:replace="components :: ghostButton('My Documents', '/documents', 'link', null)"></div>
+        </nav>
+    </header>
+
+    <main class="flex flex-col flex-1" layout:fragment="content">
+        <!-- page content gets inserted here -->
+    </main>
+
+    <footer class="border-t text-sm text-zinc-500 flex p-6 justify-between items-center">
+        <div>
+            Thanks for using SearchEngine
+        </div>
+        <div class="flex space-x-4">
+            <a class="hover:text-zinc-900 transition-all duration-150" target="_blank" rel="noopener noreferrer" href="https://github.com/delciogio">
+                GitHub
+            </a>
+            <a class="hover:text-zinc-900 transition-all duration-150" target="_blank" rel="noopener noreferrer" href="https://www.linkedin.com/in/delcio-agostinho-200797181/">
+                LinkedIn
+            </a>
+        </div>
+    </footer>
+</div>
+
+</body>
+</html>

@@ -1,0 +1,40 @@
+<!doctype html>
+<html xmlns:th="http://www.thymeleaf.org"
+      xmlns:layout="http://www.ultraq.net.nz/thymeleaf/layout"
+      layout:decorate="~{layout/base}">
+<body>
+<div layout:fragment="content" class="flex flex-1 flex-col p-6 max-w-4xl mx-auto w-full">
+    <div class="flex justify-between items-center mb-6">
+        <h2 class="text-2xl font-bold">My Documents</h2>
+        <div th:replace="components :: primaryButton('New Document', '/documents/new', 'link', null)"></div>
+    </div>
+
+    <div th:if="${#lists.isEmpty(documents)}" class="flex flex-1 items-center justify-center">
+        <div class="text-center text-zinc-500 space-y-3">
+            <p class="text-lg">No documents yet</p>
+            <p class="text-sm">Create your first document to get started.</p>
+        </div>
+    </div>
+
+    <div th:if="${!#lists.isEmpty(documents)}" class="space-y-3">
+        <div th:each="doc : ${documents}"
+             class="border border-zinc-200 rounded-xl p-4 hover:border-zinc-300 transition duration-150">
+            <div class="flex justify-between items-start">
+                <a th:href="@{/documents/{id}(id=${doc.document.id})}"
+                   class="font-semibold text-base hover:underline"
+                   th:text="${doc.document.title}">Title</a>
+                <span class="text-xs text-zinc-400 shrink-0 ml-4"
+                      th:text="${doc.document.source}">Source</span>
+            </div>
+            <p class="text-sm text-zinc-600 mt-1"
+               th:text="${#strings.abbreviate(doc.document.body, 200)}">Body preview</p>
+            <div class="flex gap-2 mt-2" th:if="${!#lists.isEmpty(doc.document.tags)}">
+                <span th:each="tag : ${doc.document.tags}"
+                      class="text-xs bg-zinc-100 rounded px-2 py-0.5"
+                      th:text="${tag}">Tag</span>
+            </div>
+        </div>
+    </div>
+</div>
+</body>
+</html>
