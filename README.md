@@ -1,66 +1,94 @@
-# SearchEngine
+# Search Engine
 
-A document search engine built with Spring Boot and Java 21 that indexes documents using TF-IDF and ranks results with cosine similarity. Follows hexagonal architecture (ports and adapters).
+A Java search engine built with Spring Boot. It indexes user-submitted documents, tokenizes and normalizes text with Lucene, builds a TF-IDF inverted index, and ranks results using cosine similarity.
 
-## Prerequisites
+The project is intentionally structured around ports and adapters so the domain logic can stay separate from web controllers, storage, tokenization, and ranking implementations.
 
-- Java 21+
+## Features
 
-## Getting Started
-
-```bash
-# Build the project
-./gradlew build
-
-# Run the application (starts on http://localhost:8080)
-./gradlew bootRun
-
-# Run tests
-./gradlew test
-```
+- Add and browse documents through a server-rendered web UI
+- Tokenize text with Lucene's English analyzer
+- Build an in-memory inverted index
+- Calculate TF-IDF document weights
+- Rank results with cosine similarity
+- Keep search logic behind application ports
+- Exercise the domain and storage behavior with tests
 
 ## Tech Stack
 
-- **Spring Boot 4.0.2** with Spring MVC
-- **Apache Lucene 9.9.2** for text analysis (English stop words, stemming)
-- **Thymeleaf** with layout dialect for server-side rendering
-- **Tailwind CSS** (CDN) + **HTMX** for the frontend
+- Java 21
+- Spring Boot 4
+- Spring MVC
+- Thymeleaf
+- HTMX
+- Tailwind CSS via CDN
+- Apache Lucene
+- Gradle
+- JUnit
 
 ## Architecture
 
-The project follows hexagonal architecture, separating domain logic from infrastructure concerns.
-
-```
-com.github.delciogio.searchengine
-├── domain/              # Core domain objects (Document, Index, Posting)
-├── application/
-│   ├── ports/           # Interfaces (Indexer, Storage, Tokenizer, Ranker, QueryProcessor)
-│   └── service/         # Business logic (DocumentProcessor, Searcher)
-├── infrastructure/      # Port implementations
-│   ├── indexer/         # TFIDFIndexer
-│   ├── ranker/          # CosineSimilarityRanker
-│   ├── storage/         # MemoryStorage
-│   └── tokenizer/       # DefaultTokenizer (Lucene EnglishAnalyzer)
-├── web/controllers/     # Spring MVC controllers
-└── common/utils/        # Utilities
+```text
+src/main/java/com/github/delciogio/searchengine/
+|-- application/
+|   |-- ports/                 # Indexer, Storage, Tokenizer, Ranker, QueryProcessor
+|   `-- service/               # DocumentProcessor, Searcher
+|-- common/
+|   `-- utils/                 # Shared utilities
+|-- domain/                    # Document, Index, Posting, metadata, source types
+|-- infrastructure/
+|   |-- config/                # Spring configuration
+|   |-- indexer/               # TF-IDF indexing implementation
+|   |-- ranker/                # Cosine similarity ranker
+|   |-- storage/               # In-memory storage adapter
+|   `-- tokenizer/             # Lucene-backed tokenizer
+`-- web/
+    `-- controllers/           # Spring MVC controllers
 ```
 
 ## How It Works
 
-1. **Tokenization** — Documents are lowercased, stripped of punctuation, and filtered through Lucene's `EnglishAnalyzer` to remove stop words.
-2. **Indexing** — The `TFIDFIndexer` builds an inverted index mapping terms to postings (document ID + term frequency).
-3. **Scoring** — TF-IDF norms are computed for each document: `score = sqrt(sum((tf-weight * idf)^2))`.
-4. **Ranking** — Results are ranked using cosine similarity between the query vector and document vectors.
+1. A document is submitted with a title, body, source, and tags.
+2. The tokenizer normalizes the document body and removes common English stop words.
+3. The indexer stores term postings for each document.
+4. TF-IDF weights are calculated so common terms have less influence.
+5. Search queries are converted into vectors and ranked against document vectors.
 
-## Domain Model
+## Getting Started
 
-| Class | Description |
-|---|---|
-| `Document` | Title, body, source (WEB/NOTES/DOCS), tags |
-| `Index` | In-memory inverted index (`Map<String, List<Posting>>`) |
-| `Posting` | Term, document ID, term frequency |
-| `DocumentMetadata` | Document with its computed TF-IDF norm score |
+Prerequisite:
 
-## Status
+- Java 21 or newer
 
-Document ingestion and indexing are functional. Search query execution (`Searcher`, `QueryProcessor`, `CosineSimilarityRanker`) is still in progress.
+Build and test:
+
+```bash
+./gradlew build
+./gradlew test
+```
+
+Run locally:
+
+```bash
+./gradlew bootRun
+```
+
+Then open:
+
+```text
+http://localhost:8080
+```
+
+On Windows PowerShell, use:
+
+```powershell
+.\gradlew.bat bootRun
+```
+
+## Project Status
+
+Document ingestion, indexing, storage, and the basic web UI are in place. The project is still evolving around richer query execution, ranking behavior, and persistence beyond the in-memory adapter.
+
+## Why I Built This
+
+This project is a practical way to learn the internals behind search instead of only calling a hosted search API. It explores how tokenization, inverted indexes, TF-IDF, ranking, and application architecture fit together in a working Spring application.
